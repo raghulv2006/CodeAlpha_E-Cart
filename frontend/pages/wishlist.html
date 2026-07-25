@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Wishlist | e-cart</title>
+  <!-- Google Fonts: Space Grotesk & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <nav class="top-nav">
+    <div class="container-fluid px-4">
+      <div class="row align-items-center">
+        <div class="col-6 col-md-2">
+          <a class="brand-logo" href="/index.html"><img src="/images/ecart-logo.png" alt="e-cart logo" class="brand-logo-img">e-<span>cart</span></a>
+        </div>
+        <div class="col-6 col-md-10 d-flex justify-content-end align-items-center gap-3">
+          <a href="/pages/products.html" class="nav-link-custom"><i class="fas fa-arrow-left"></i> Explore Products</a>
+          <div id="auth-nav-container"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+    <h3 class="fw-bold mb-4"><i class="fas fa-heart text-danger me-2"></i>My Wishlist</h3>
+    <div id="wishlist-container" class="row">
+      <div class="col-12 text-center py-5">
+        <div class="spinner-border text-danger"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/toast.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/wishlist.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!Auth.isLoggedIn()) {
+        showToast('Please login to view your wishlist', 'info');
+        setTimeout(() => { window.location.href = '/pages/login.html'; }, 1000);
+        return;
+      }
+      loadWishlist();
+    });
+
+    async function loadWishlist() {
+      const container = document.getElementById('wishlist-container');
+      try {
+        const res = await api.get('/wishlist');
+        if (res.data.success) {
+          const items = res.data.wishlist || [];
+          if (items.length === 0) {
+            container.innerHTML = `
+              <div class="col-12 text-center py-5 bg-white rounded shadow-sm">
+                <i class="far fa-heart display-1 text-muted mb-3"></i>
+                <h4>Your Wishlist is Empty!</h4>
+                <p class="text-muted">Save items you love to view them later.</p>
+                <a href="/pages/products.html" class="btn btn-danger fw-bold px-4">Explore Products</a>
+              </div>
+            `;
+            return;
+          }
+
+          container.innerHTML = items.map(item => {
+            const p = item.product;
+            const img = p.images && p.images.length > 0 ? p.images[0].imageUrl : '';
+            return `
+              <div class="col-6 col-md-4 col-lg-3 mb-4">
+                <div class="card h-100 border-0 shadow-sm p-2 text-center">
+                  <img src="${img}" class="card-img-top p-3" style="height: 180px; object-fit: contain;" alt="${p.title}">
+                  <div class="card-body d-flex flex-direction-column">
+                    <h6 class="card-title fw-bold text-truncate">${p.title}</h6>
+                    <div class="fw-bold fs-5 text-dark mb-2">₹${p.price.toLocaleString('en-IN')}</div>
+                    <button class="btn btn-warning btn-sm fw-bold mb-2" onclick="moveToCart(${p.id}, ${item.id})">
+                      <i class="fas fa-shopping-cart me-1"></i> Move to Cart
+                    </button>
+                    <button class="btn btn-outline-danger btn-sm" onclick="removeWishlistItem(${item.id})">
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      } catch (error) {
+        console.error('Wishlist fetch error:', error);
+      }
+    }
+
+    async function moveToCart(productId, wishlistId) {
+      await Cart.add(productId);
+      await removeWishlistItem(wishlistId);
+    }
+
+    async function removeWishlistItem(id) {
+      try {
+        await api.delete(`/wishlist/${id}`);
+        showToast('Wishlist item removed', 'info');
+        loadWishlist();
+        Wishlist.fetchWishlistCount();
+      } catch (e) {
+        showToast('Failed to remove item', 'error');
+      }
+    }
+  </script>
+</body>
+</html>

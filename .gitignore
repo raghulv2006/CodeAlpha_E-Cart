@@ -1,0 +1,62 @@
+# ==========================================================================
+# E-CART WORKSPACE GITIGNORE
+# ==========================================================================
+
+# Dependency Directories
+node_modules/
+**/node_modules/
+
+# Environment Variables & Secrets
+.env
+*.env
+backend/.env
+!.env.example
+!backend/.env.example
+
+# Database & Storage
+*.db
+*.sqlite
+*.sqlite-journal
+backend/prisma/migrations/*.db
+
+# Temporary Files, Cache & Uploads
+uploads/
+tmp/
+.cache/
+.temp/
+dist/
+build/
+out/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# IDE & Editor Files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*.swo
+
+# OS System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Agent Scratchpad & Temporary Artifacts
+.gemini/
+.agents/
+scratch/

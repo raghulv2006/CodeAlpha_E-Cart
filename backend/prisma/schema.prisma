@@ -1,0 +1,154 @@
+// Prisma Schema for Neon PostgreSQL E-Commerce Application
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+model User {
+  id        Int        @id @default(autoincrement())
+  name      String
+  email     String     @unique
+  password  String
+  phone     String?
+  address   String?
+  role      Role       @default(USER)
+  createdAt DateTime   @default(now())
+
+  cart      Cart?
+  orders    Order[]
+  wishlist  Wishlist[]
+  reviews   Review[]
+
+  @@map("users")
+}
+
+model Category {
+  id       Int       @id @default(autoincrement())
+  name     String    @unique
+  products Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id             Int            @id @default(autoincrement())
+  categoryId     Int
+  category       Category       @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  title          String
+  description    String
+  brand          String         @default("Generic")
+  specifications String?        // JSON string or text breakdown
+  price          Float
+  discount       Float          @default(0.0)
+  stock          Int            @default(0)
+  rating         Float          @default(4.5)
+  createdAt      DateTime       @default(now())
+
+  images         ProductImages[]
+  cartItems      CartItem[]
+  orderItems     OrderItem[]
+  wishlistItems  Wishlist[]
+  reviews        Review[]
+
+  @@map("products")
+}
+
+model ProductImages {
+  id        Int     @id @default(autoincrement())
+  productId Int
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  imageUrl  String  // Cloudinary secure_url
+  publicId  String  // Cloudinary public_id
+
+  @@map("product_images")
+}
+
+model Cart {
+  id     Int        @id @default(autoincrement())
+  userId Int        @unique
+  user   User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items  CartItem[]
+
+  @@map("cart")
+}
+
+model CartItem {
+  id        Int     @id @default(autoincrement())
+  cartId    Int
+  cart      Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productId Int
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantity  Int     @default(1)
+
+  @@unique([cartId, productId])
+  @@map("cart_items")
+}
+
+model Order {
+  id              Int         @id @default(autoincrement())
+  userId          Int
+  user            User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  total           Float
+  paymentMethod   String      // "Cash on Delivery", "Credit/Debit Card"
+  status          OrderStatus @default(PENDING)
+  shippingAddress String
+  createdAt       DateTime    @default(now())
+
+  orderItems      OrderItem[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  orderId   Int
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId Int
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantity  Int
+  price     Float
+
+  @@map("order_items")
+}
+
+model Wishlist {
+  id        Int     @id @default(autoincrement())
+  userId    Int
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId Int
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@map("wishlist")
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  productId Int
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rating    Int      @default(5)
+  review    String
+  createdAt DateTime @default(now())
+
+  @@map("reviews")
+}

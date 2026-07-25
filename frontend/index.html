@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>e-cart | Online Shopping for Electronics, Fashion, Mobiles & More</title>
+  <meta name="description" content="Shop millions of products on e-cart with fast delivery, unbeatable discounts, and easy cash on delivery.">
+  
+  <!-- Google Fonts: Space Grotesk & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS & FontAwesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Sticky Top Navigation Bar -->
+  <nav class="top-nav">
+    <div class="container-fluid px-4">
+      <div class="row align-items-center">
+        <!-- Logo -->
+        <div class="col-6 col-md-2">
+          <a class="brand-logo" href="/index.html">
+            <img src="/images/ecart-logo.png" alt="e-cart logo" class="brand-logo-img">e-<span>cart</span>
+          </a>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="col-12 col-md-6 my-2 my-md-0 order-3 order-md-2">
+          <form action="/pages/products.html" method="GET" class="d-flex search-bar-container">
+            <input type="text" name="search" class="form-control search-input" placeholder="Search for products, brands and categories..." required>
+            <button type="submit" class="btn search-btn">
+              <i class="fas fa-search"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- User Actions (Wishlist, Cart, Auth) -->
+        <div class="col-6 col-md-4 order-2 order-md-3 d-flex justify-content-end align-items-center gap-3">
+          <a href="/pages/wishlist.html" class="nav-link-custom">
+            <i class="fas fa-heart"></i> Wishlist
+            <span id="wishlist-count-badge" class="badge-count">0</span>
+          </a>
+
+          <a href="/pages/cart.html" class="nav-link-custom">
+            <i class="fas fa-shopping-cart"></i> Cart
+            <span id="cart-count-badge" class="badge-count">0</span>
+          </a>
+
+          <div id="auth-nav-container">
+            <!-- Dynamic Login / Profile Dropdown populated by auth.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Categories Sub-Header Bar -->
+  <div class="cat-nav">
+    <div class="container-fluid px-4">
+      <div id="categories-container" class="d-flex align-items-center">
+        <!-- Populated dynamically by home.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container my-4">
+    
+    <!-- Hero Banner Slider -->
+    <div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1600&auto=format&fit=crop&q=80" class="d-block w-100" alt="Big Billion Days Sale">
+        </div>
+        <div class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=1600&auto=format&fit=crop&q=80" class="d-block w-100" alt="Tech Sale Electronics">
+        </div>
+        <div class="carousel-item">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600&auto=format&fit=crop&q=80" class="d-block w-100" alt="Fashion Festive Offers">
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+
+    <!-- Value Proposition Banner -->
+    <div class="row text-center bg-white p-3 rounded shadow-sm mb-4 g-3">
+      <div class="col-6 col-md-3">
+        <i class="fas fa-truck-fast text-primary fs-3 mb-2"></i>
+        <h6 class="fw-bold mb-0">Free Shipping</h6>
+        <small class="text-muted">On orders above ₹500</small>
+      </div>
+      <div class="col-6 col-md-3">
+        <i class="fas fa-shield-halved text-success fs-3 mb-2"></i>
+        <h6 class="fw-bold mb-0">100% Genuine</h6>
+        <small class="text-muted">Direct from authorized brands</small>
+      </div>
+      <div class="col-6 col-md-3">
+        <i class="fas fa-rotate-left text-warning fs-3 mb-2"></i>
+        <h6 class="fw-bold mb-0">7 Days Return</h6>
+        <small class="text-muted">No questions asked policy</small>
+      </div>
+      <div class="col-6 col-md-3">
+        <i class="fas fa-headset text-danger fs-3 mb-2"></i>
+        <h6 class="fw-bold mb-0">24/7 Support</h6>
+        <small class="text-muted">Dedicated customer assistance</small>
+      </div>
+    </div>
+
+    <!-- Featured Products Section -->
+    <section class="mb-5">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold m-0"><i class="fas fa-crown text-warning me-2"></i>Top Rated Products</h3>
+        <a href="/pages/products.html?sortBy=rating_desc" class="btn btn-outline-primary btn-sm fw-bold">View All <i class="fas fa-chevron-right ms-1"></i></a>
+      </div>
+      <div id="featured-products-container" class="row">
+        <!-- Dynamic Product Cards -->
+      </div>
+    </section>
+
+    <!-- Trending Deals Section -->
+    <section class="mb-5">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold m-0"><i class="fas fa-bolt text-danger me-2"></i>Deals of the Day</h3>
+        <a href="/pages/products.html?minDiscount=10" class="btn btn-outline-danger btn-sm fw-bold">Explore Deals <i class="fas fa-chevron-right ms-1"></i></a>
+      </div>
+      <div id="trending-products-container" class="row">
+        <!-- Dynamic Product Cards -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-6 col-md-3">
+          <h6 class="footer-title">About ShopHub</h6>
+          <ul class="footer-links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press Releases</a></li>
+            <li><a href="#">ShopHub Wholesale</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3">
+          <h6 class="footer-title">Help & Support</h6>
+          <ul class="footer-links">
+            <li><a href="#">Your Account</a></li>
+            <li><a href="#">Returns Centre</a></li>
+            <li><a href="#">100% Purchase Protection</a></li>
+            <li><a href="#">Help Desk</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3">
+          <h6 class="footer-title">Policy</h6>
+          <ul class="footer-links">
+            <li><a href="#">Return Policy</a></li>
+            <li><a href="#">Terms Of Use</a></li>
+            <li><a href="#">Security</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3">
+          <h6 class="footer-title">Connect With Us</h6>
+          <div class="d-flex gap-3 text-white fs-5 mt-2">
+            <a href="#" class="text-white"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="text-white"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 e-cart Inc. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/toast.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/wishlist.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>
